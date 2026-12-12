@@ -1,0 +1,26 @@
+ULTAPULTA
+Copyright (c) 2026 <Your Name>. All rights reserved.
+
+This software and its source code, documentation, logo, screenshots and demo
+video (together, "the Software") are the property of the copyright holder.
+
+No permission is granted to copy, modify, merge, publish, distribute,
+sublicense, sell, host as a service, or otherwise use the Software, in whole
+or in part, without prior written permission from the copyright holder.
+
+Viewing the Software when the copyright holder has shared it with you (for
+example for a job application or an interview) does not grant any of the
+rights above.
+
+Using the Software, in whole or in part, to train, fine-tune or evaluate
+machine-learning or AI models is not permitted without prior written
+permission from the copyright holder.
+
+Third-party components included with or loaded by the Software (such as
+jQuery, Bootstrap, Popper.js, vlucas/phpdotenv and PHPUnit) remain under
+their own licenses.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR ITS USE.
