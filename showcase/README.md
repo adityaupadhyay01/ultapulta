@@ -8,7 +8,7 @@
 
 ULTAPULTA is a self-hosted web application for small teams who share project files. Every upload becomes an immutable, checksummed version. When two people change the same file at the same time, the later upload is kept and its owner gets a page to resolve the conflict, so nobody's work is silently overwritten.
 
-> This repository is a **showcase**: screenshots, a demo video and a description. The source code is in a private repository and is available on request (for example for an interview).
+> This folder is a short **showcase**: screenshots, demo videos and a description. The source code is in the same repository.
 
 **Demo videos:**
 - Highlights, 36 s (edit conflict → merge → history → undo): _add your YouTube link here_
@@ -73,4 +73,4 @@ A deliberately conventional stack, with no framework and no build step:
 
 ## License
 
-All rights reserved. The screenshots, logo, video and text in this repository may not be copied or reused without permission, and the private source code is not licensed for any use.
+All rights reserved. The source code, screenshots, logo, videos and text may not be copied or reused without permission. See [LICENSE](../LICENSE).
