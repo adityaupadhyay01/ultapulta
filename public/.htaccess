@@ -1,0 +1,35 @@
+# ============================================================
+# ULTAPULTA — public web root rules (Apache 2.4)
+# Requires: mod_rewrite. Optional: mod_headers.
+# Works with both mod_php and PHP-FPM (no php_flag/php_value here:
+# those directives cause HTTP 500 when PHP is not loaded as mod_php).
+# ============================================================
+
+RewriteEngine On
+
+# Front controller: everything that is not an existing file or directory
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?_url=$1 [QSA,L]
+
+# Deny hidden files (.htaccess, .env, .git, ...)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Deny editor backups and config/data fragments that should never be public
+<FilesMatch "\.(bak|old|orig|swp|dist|ini|log|sql|sh|lock)$">
+    Require all denied
+</FilesMatch>
+
+# Baseline security headers for static assets.
+# Dynamic pages get these (plus a Content-Security-Policy) from PHP,
+# see App\Core\Application::sendSecurityHeaders().
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Disable directory listing
+Options -Indexes
