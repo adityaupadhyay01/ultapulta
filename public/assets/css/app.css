@@ -1,0 +1,730 @@
+/* ============================================================
+   ULTAPULTA - stylesheet
+   Plain blue and white. Bootstrap 4 provides the grid, forms and
+   modals; everything below keeps the look flat and simple.
+   ============================================================ */
+
+/* ---------- Base ---------- */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    color: #222;
+    background-color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main.container {
+    flex: 1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: bold;
+    color: #222;
+}
+
+h2 { font-size: 22px; }
+h4 { font-size: 18px; }
+h5 { font-size: 16px; }
+h6 { font-size: 14px; }
+
+a,
+.btn-link {
+    color: #1f5fa8;
+}
+
+a:hover,
+.btn-link:hover {
+    color: #174a84;
+}
+
+code {
+    color: #222;
+    background: none;
+    font-size: 13px;
+}
+
+.text-muted {
+    color: #666 !important;
+}
+
+/* Bootstrap's colour helpers all become the one blue */
+.text-danger,
+.text-warning,
+.text-success,
+.text-info,
+.text-primary {
+    color: #1f5fa8 !important;
+}
+
+.text-dark {
+    color: #222 !important;
+}
+
+.bg-primary,
+.bg-danger,
+.bg-dark {
+    background-color: #1f5fa8 !important;
+}
+
+.bg-info {
+    background-color: #7fa7d6 !important;
+}
+
+.bg-secondary {
+    background-color: #c3d3ea !important;
+}
+
+.bg-light,
+.bg-white {
+    background-color: #fff !important;
+}
+
+.border-danger,
+.border-warning,
+.border-primary {
+    border-color: #1f5fa8 !important;
+}
+
+/* No rounded corners or shadows anywhere */
+.btn, .card, .card-header, .form-control, .custom-select, .modal-content,
+.alert, .badge, .progress, .dropdown-menu, .input-group-text, .list-group-item,
+.rounded, .shadow-sm, .shadow, .nav-pills .nav-link {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* ---------- Header and footer ---------- */
+.navbar {
+    background-color: #1f5fa8 !important;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.navbar-dark .navbar-brand {
+    font-weight: bold;
+    color: #fff;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: #fff;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+    text-decoration: underline;
+}
+
+.footer {
+    background: #fff !important;
+    border-top: 1px solid #ccc;
+    font-size: 12px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    font-size: 13px;
+    padding: 4px 12px;
+}
+
+.btn-primary {
+    background-color: #1f5fa8;
+    border-color: #1f5fa8;
+    color: #fff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:disabled {
+    background-color: #174a84;
+    border-color: #174a84;
+    color: #fff;
+}
+
+/* Every other button style: white with a blue outline */
+.btn-secondary, .btn-success, .btn-danger, .btn-warning, .btn-info, .btn-light, .btn-dark,
+.btn-outline-primary, .btn-outline-secondary, .btn-outline-success, .btn-outline-danger,
+.btn-outline-warning, .btn-outline-info, .btn-outline-dark, .btn-outline-light {
+    background-color: #fff;
+    border: 1px solid #1f5fa8;
+    color: #1f5fa8;
+}
+
+.btn-secondary:hover, .btn-success:hover, .btn-danger:hover, .btn-warning:hover, .btn-info:hover,
+.btn-light:hover, .btn-dark:hover, .btn-outline-primary:hover, .btn-outline-secondary:hover,
+.btn-outline-success:hover, .btn-outline-danger:hover, .btn-outline-warning:hover,
+.btn-outline-info:hover, .btn-outline-dark:hover {
+    background-color: #e8f0fa;
+    border-color: #1f5fa8;
+    color: #1f5fa8;
+}
+
+.btn-sm,
+.btn-sm-action,
+.file-actions .btn {
+    font-size: 12px;
+    padding: 2px 8px;
+}
+
+/* ---------- Badges (roles, version labels) ---------- */
+.badge,
+.badge-primary, .badge-secondary, .badge-success, .badge-danger,
+.badge-warning, .badge-info, .badge-light, .badge-dark {
+    background-color: #fff;
+    color: #1f5fa8;
+    border: 1px solid #1f5fa8;
+    font-weight: normal;
+    font-size: 11px;
+    padding: 1px 5px;
+}
+
+.badge-role {
+    text-transform: uppercase;
+}
+
+/* ---------- Messages ---------- */
+.alert,
+.alert-success, .alert-danger, .alert-warning, .alert-info, .alert-primary {
+    background-color: #fff;
+    color: #222;
+    border: 1px solid #1f5fa8;
+    border-left-width: 4px;
+    padding: 8px 12px;
+}
+
+.alert-danger,
+.alert-warning {
+    font-weight: bold;
+}
+
+.alert .close {
+    color: #1f5fa8;
+    opacity: 1;
+    text-shadow: none;
+}
+
+/* ---------- Forms ---------- */
+.form-control,
+.custom-select {
+    border: 1px solid #aaa;
+    font-size: 14px;
+}
+
+.form-control:focus,
+.custom-select:focus {
+    border-color: #1f5fa8;
+    box-shadow: none;
+}
+
+.custom-control-input:checked ~ .custom-control-label::before {
+    background-color: #1f5fa8;
+    border-color: #1f5fa8;
+}
+
+/* Visible keyboard focus */
+a:focus,
+button:focus,
+.btn:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #1f5fa8;
+    outline-offset: 1px;
+}
+
+/* ---------- Boxes ---------- */
+.card {
+    border: 1px solid #ccc;
+}
+
+.card-header {
+    background-color: #fff;
+    border-bottom: 1px solid #ccc;
+    padding: 8px 12px;
+}
+
+.card-body {
+    padding: 12px;
+}
+
+.card-footer {
+    background-color: #fff;
+}
+
+.auth-card .card-title {
+    font-size: 20px;
+}
+
+.modal-content {
+    border: 1px solid #1f5fa8;
+}
+
+.modal-header,
+.modal-footer {
+    padding: 8px 12px;
+}
+
+.modal-title {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.dropdown-item:active {
+    background-color: #1f5fa8;
+}
+
+/* ---------- Page header and project tabs ---------- */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.page-header h2 {
+    margin-bottom: 2px;
+}
+
+.project-nav {
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 15px;
+}
+
+.project-nav .nav-link {
+    color: #1f5fa8;
+    padding: 6px 12px;
+    border-bottom: 2px solid transparent;
+}
+
+.project-nav .nav-link.active {
+    color: #222;
+    font-weight: bold;
+    border-bottom-color: #1f5fa8;
+}
+
+.nav-pills .nav-link.active {
+    background-color: #1f5fa8;
+}
+
+.breadcrumb {
+    background-color: transparent;
+    padding: 4px 0;
+    margin-bottom: 10px;
+}
+
+/* ---------- Project list ---------- */
+.project-card {
+    border: 1px solid #ccc;
+}
+
+.project-card .card-title a {
+    color: #1f5fa8;
+}
+
+/* ---------- File list ---------- */
+.file-browser {
+    border: 1px solid #ccc;
+}
+
+.file-browser-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    border-bottom: 1px solid #ccc;
+    background: #fff;
+}
+
+.file-row {
+    display: flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.file-row:last-child {
+    border-bottom: none;
+}
+
+.file-row:hover {
+    background-color: #f2f6fb;
+}
+
+.file-name {
+    flex: 1;
+}
+
+.file-name a {
+    color: #1f5fa8;
+}
+
+.file-meta {
+    font-size: 12px;
+    color: #666;
+    white-space: nowrap;
+    margin-left: 12px;
+}
+
+.file-actions {
+    margin-left: 12px;
+    white-space: nowrap;
+}
+
+.file-browser.dragover {
+    outline: 2px dashed #1f5fa8;
+    outline-offset: -4px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.empty-state h5 {
+    margin-bottom: 6px;
+}
+
+/* ---------- File preview ---------- */
+.file-preview {
+    border: 1px solid #ccc;
+}
+
+.file-preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid #ccc;
+}
+
+.file-preview-content {
+    padding: 12px;
+    max-height: 600px;
+    overflow: auto;
+}
+
+.file-preview-content pre {
+    margin: 0;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 13px;
+}
+
+.preview-image {
+    max-height: 500px;
+}
+
+/* ---------- Version history ---------- */
+.version-list .version-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.version-list .version-item:last-child {
+    border-bottom: none;
+}
+
+.version-item.current {
+    background-color: #f2f6fb;
+}
+
+.version-number {
+    font-weight: bold;
+}
+
+.version-meta {
+    font-size: 12px;
+    color: #666;
+}
+
+.version-note {
+    font-size: 13px;
+    color: #222;
+    font-style: italic;
+}
+
+/* ---------- Uploads ---------- */
+.upload-zone {
+    position: relative;
+    border: 1px dashed #999;
+    padding: 20px;
+    text-align: center;
+}
+
+.upload-zone.dragover,
+.upload-zone:focus-within {
+    border-color: #1f5fa8;
+}
+
+.upload-zone .upload-label {
+    cursor: pointer;
+    color: #1f5fa8;
+    text-decoration: underline;
+}
+
+/* Visually hidden but still focusable and clickable through its <label> */
+.file-input-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.upload-file-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.upload-file-list .text-danger {
+    font-weight: bold;
+}
+
+.progress {
+    background-color: #e8f0fa;
+}
+
+.progress-bar {
+    background-color: #1f5fa8;
+}
+
+.loading-spinner {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #fff;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ---------- Collaborators ---------- */
+.collaborator-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.collaborator-row:last-child {
+    border-bottom: none;
+}
+
+.collaborator-info {
+    display: flex;
+    align-items: center;
+}
+
+.collaborator-name {
+    font-weight: bold;
+}
+
+.collaborator-email {
+    font-size: 12px;
+    color: #666;
+}
+
+/* ---------- Trash and checkpoint lists ---------- */
+.list-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.list-row:last-child {
+    border-bottom: none;
+}
+
+.storage-bar {
+    height: 12px;
+}
+
+.table thead th {
+    border-bottom: 1px solid #ccc;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 767.98px) {
+    .page-header {
+        flex-direction: column;
+    }
+
+    .page-header .text-right {
+        text-align: left !important;
+        margin-top: 6px;
+    }
+
+    .file-row,
+    .list-row {
+        flex-wrap: wrap;
+    }
+
+    .file-meta {
+        width: 100%;
+        margin-left: 0;
+        white-space: normal;
+    }
+
+    .file-actions {
+        width: 100%;
+        margin: 4px 0 0 0;
+        white-space: normal;
+        flex-wrap: wrap;
+    }
+
+    .project-nav {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+
+    .toolbar-actions {
+        flex-wrap: wrap;
+    }
+
+    .toolbar-actions > .btn {
+        margin: 0 4px 4px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* ---------- Edit conflicts ---------- */
+.resolve-option {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.resolve-option:last-child {
+    border-bottom: none;
+}
+
+.resolve-option .btn {
+    min-width: 170px;
+    margin-right: 8px;
+}
+
+.diff-view {
+    max-height: 420px;
+    overflow: auto;
+}
+
+.diff-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 13px;
+}
+
+.diff-table td {
+    padding: 0 6px;
+    vertical-align: top;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+.diff-num {
+    width: 1%;
+    color: #666;
+    text-align: right;
+    border-right: 1px solid #eee;
+    white-space: nowrap !important;
+}
+
+.diff-sign {
+    display: inline-block;
+    width: 14px;
+    font-weight: bold;
+}
+
+.diff-add {
+    background-color: #e8f0fa;
+}
+
+.diff-del {
+    background-color: #f2f2f2;
+    color: #555;
+}
+
+.diff-gap td {
+    color: #999;
+    background-color: #fff;
+}
+
+.merge-editor {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 13px;
+}
+
+.merge-help {
+    font-size: 12px;
+    background: #f7f7f7;
+    border: 1px solid #ddd;
+    padding: 6px 8px;
+}
+
+.conflict-banner {
+    border: 1px solid #1f5fa8;
+    border-left-width: 4px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+}
+
+/* File browser pages */
+.file-pager {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    padding: 10px;
+    border-top: 1px solid #ccc;
+    font-size: 14px;
+}
+
+/* Search results cut off at File::SEARCH_LIMIT */
+.search-limit-note {
+    padding: 8px 12px;
+    border-bottom: 1px solid #ccc;
+    background-color: #e8f0fa;
+    font-size: 14px;
+}
+
+/* ULTAPULTA wordmark: the U-and-upside-down-U mark plus the name */
+.brand {
+    display: inline-flex;
+    align-items: center;
+}
+
+.brand-mark {
+    width: 26px;
+    height: 26px;
+    margin-right: 8px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 64;
+    stroke-linecap: round;
+    border: 2px solid #fff;
+}
+
+.brand-name {
+    font-weight: bold;
+    letter-spacing: 2px;
+}
