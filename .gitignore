@@ -1,0 +1,44 @@
+# Environment configuration (never commit secrets)
+# Any .env* file is ignored except the placeholder templates.
+.env
+.env.*
+!.env.example
+!/deploy/.env.production.example
+
+# Composer dependencies
+/vendor/
+
+# Private uploaded file storage
+/storage/files/*
+!/storage/files/.gitkeep
+!/storage/files/.htaccess
+
+# Maintenance switch (bin/maintenance.php)
+/storage/maintenance.flag
+
+# Application logs
+/storage/logs/
+
+# Release archives built by bin/build-release.php
+/build/
+
+# Database dumps and backups (may contain user data)
+*.sql.gz
+*.dump
+/backups/
+
+# Testing & IDE artifacts
+/.phpunit.result.cache
+/.phpunit.cache/
+/phpunit.phar
+/.idea/
+/.vscode/
+*.log
+.DS_Store
+Thumbs.db
+
+# Local demo logins (contain a password)
+/demo-video/demo-login.txt
+
+# Demo videos are shared as links, not stored in the repository
+/demo-video/*.mp4

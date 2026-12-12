@@ -1,0 +1,19 @@
+# Normalise line endings for text files
+* text=auto eol=lf
+*.bat text eol=crlf
+
+# Never ship secrets or local artifacts in `git archive` exports,
+# even if one is committed by mistake.
+.env export-ignore
+.env.* export-ignore
+# ...but keep the placeholder templates
+/.env.example -export-ignore
+/deploy/.env.production.example -export-ignore
+/storage/logs export-ignore
+/build export-ignore
+/.phpunit.result.cache export-ignore
+
+# Development-only files are not needed in a production archive
+/.github export-ignore
+/tests export-ignore
+/phpunit.xml export-ignore
