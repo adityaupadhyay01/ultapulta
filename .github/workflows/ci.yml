@@ -1,0 +1,155 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # ------------------------------------------------------------------
+  # Historical runtime compatibility (the code targets PHP 7.1+).
+  # PHPUnit 9 needs PHP 7.3+, so these jobs run the dependency-free suite.
+  # ------------------------------------------------------------------
+  legacy-php:
+    name: PHP ${{ matrix.php }} (historical compatibility)
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.1', '7.2']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo, pdo_sqlite, mbstring, fileinfo, zip, json
+          coverage: none
+          tools: none
+
+      - name: Lint all PHP files
+        run: find app public config bin database templates tests -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Unit and SQLite integration suite
+        run: php tests/run_tests.php
+
+  # ------------------------------------------------------------------
+  # Supported runtimes for real deployments.
+  # ------------------------------------------------------------------
+  modern-php:
+    name: PHP ${{ matrix.php }} (unit + PHPUnit)
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo, pdo_sqlite, pdo_mysql, mbstring, fileinfo, zip, json
+          coverage: none
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Lint all PHP files
+        run: find app public config bin database templates tests -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Unit and SQLite integration suite
+        run: php tests/run_tests.php
+
+      - name: PHPUnit
+        run: vendor/bin/phpunit
+
+      - name: Release archive contains no secrets
+        run: |
+          echo "DB_PASS=should-never-ship" > .env
+          php bin/build-release.php build/ci-release.zip
+          if unzip -l build/ci-release.zip | grep -E '(^|/)\.env$'; then echo ".env leaked into the release"; exit 1; fi
+
+  # ------------------------------------------------------------------
+  # Live HTTP + database tests against MySQL 5.7 and MariaDB.
+  # ------------------------------------------------------------------
+  integration:
+    name: E2E on ${{ matrix.db.name }}
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        db:
+          - { name: 'MySQL 5.7', image: 'mysql:5.7' }
+          - { name: 'MariaDB 10.6', image: 'mariadb:10.6' }
+    services:
+      database:
+        image: ${{ matrix.db.image }}
+        env:
+          MYSQL_ROOT_PASSWORD: ci-root-password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pci-root-password"
+          --health-interval=5s --health-timeout=5s --health-retries=30
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: '3306'
+      DB_NAME: pw_ci
+      DB_USER: root
+      DB_PASS: ci-root-password
+      VC_TEST_MODE: '1'
+      VC_TEST_APP_URL: http://127.0.0.1:8899
+      VC_TEST_DB_HOST: 127.0.0.1
+      VC_TEST_DB_PORT: '3306'
+      VC_TEST_DB_NAME: pw_ci
+      VC_TEST_DB_USER: root
+      VC_TEST_DB_PASS: ci-root-password
+      VC_TEST_STORAGE_PATH: /tmp/vc_storage
+      LOG_PATH: /tmp/vc_logs/app.log
+      VC_TEST_LOG_PATH: /tmp/vc_logs/app.log
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo, pdo_mysql, mbstring, fileinfo, zip, json, curl
+          coverage: none
+
+      - name: Install Composer dependencies (runtime only)
+        run: composer install --no-interaction --no-progress --prefer-dist --no-dev
+
+      - name: Environment file (placeholders; test values come from VC_TEST_* overrides)
+        run: cp .env.example .env
+
+      - name: Apply migrations (fresh install, then re-run to prove idempotency)
+        run: |
+          php database/migrate.php
+          php database/migrate.php
+          php database/migrate.php --status
+
+      - name: Start test server (8 workers, so concurrency tests really run in parallel)
+        run: |
+          mkdir -p /tmp/vc_storage /tmp/vc_logs
+          PHP_CLI_SERVER_WORKERS=8 php -d upload_max_filesize=4M -d post_max_size=6M \
+            -S 127.0.0.1:8899 -t public tests/http_router.php > /tmp/vc_logs/server.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf -o /dev/null http://127.0.0.1:8899/login && break; sleep 1; done
+
+      - name: Feature E2E (uploads, invitations, Trash, checkpoints, authorization)
+        run: php tests/e2e_features_test.php
+
+      - name: Original E2E suite
+        run: php tests/e2e_http_test.php
+
+      - name: P0 regression (limits, folder integrity, parallel uploads, logging)
+        run: php tests/e2e_p0_regression.php
+
+      - name: Upload logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-${{ matrix.db.image }}
+          path: /tmp/vc_logs/
